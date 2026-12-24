@@ -1631,7 +1631,7 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   WADHA AL-SUBAIE ADDED STYLES: AREAS, 24/7 HOURS, MAP, TIKTOK, BADGES
+   ADDED STYLES: AREAS, 24/7 HOURS, MAP, TIKTOK, BADGES
    ========================================================================== */
 
 /* 24/7 Hours Badge */
@@ -2160,3 +2160,44 @@ button, input, textarea, select {
 }
 
 
+
+/* Name Logo (text wordmark) */
+.name-logo {
+  display: inline-block;
+  font-family: 'Cairo', sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #151B23;
+  text-align: center;
+  white-space: nowrap;
+}
+.name-logo span {
+  display: block;
+  color: #B18035;
+}
+.header-logo .name-logo { padding: 9px 0; }
+.footer-logo-box .name-logo { font-size: 32px; }
+@media (max-width: 1024px) { .header-logo .name-logo { font-size: 19px; } }
+@media (max-width: 860px) { .header-logo .name-logo { font-size: 17px; padding: 0; } }
+
+/* FAQ */
+.faq-item {
+  background: #FFFFFF;
+  border: 1px solid #ECEAE4;
+  border-radius: 10px;
+  padding: 0 18px;
+  margin-bottom: 12px;
+}
+.faq-item summary {
+  cursor: pointer;
+  padding: 15px 0;
+  font-weight: 700;
+  color: #151B23;
+}
+.faq-item p {
+  margin: 0;
+  padding-bottom: 16px;
+  color: #444;
+  line-height: 1.8;
+}
