@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# DOMAIN: replace YOUR-DOMAIN.com with the real domain, then remove the leading # below
-# Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://tasleehghasalatautomatic.com/sitemap.xml
