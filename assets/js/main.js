@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
+  initNavFit();
   initHeroSlider();
   initGalleryLightbox();
   initContactForm();
@@ -50,6 +51,41 @@ function initMobileNav() {
   menuLinks.forEach(link => {
     link.addEventListener('click', closeMenu);
   });
+}
+
+/* Show the menu button instead of the nav links when they do not fit */
+function initNavFit() {
+  const header = document.querySelector('.site-header');
+  const inner = document.querySelector('.header-inner');
+  const nav = document.querySelector('.header-nav');
+  if (!header || !inner || !nav) return;
+
+  function fit() {
+    header.classList.remove('nav-compact');
+    const items = nav.querySelectorAll('.nav-item');
+    if (!items.length || getComputedStyle(nav).display === 'none') return;
+    let min = Infinity, max = -Infinity;
+    items.forEach(item => {
+      const box = item.getBoundingClientRect();
+      min = Math.min(min, box.left);
+      max = Math.max(max, box.right);
+    });
+    let needed = max - min;
+    Array.from(inner.children).forEach(child => {
+      if (child !== nav) needed += child.getBoundingClientRect().width;
+    });
+    const gap = parseFloat(getComputedStyle(inner).columnGap) || 0;
+    needed += gap * (inner.children.length - 1);
+    header.classList.toggle('nav-compact', needed > inner.clientWidth + 1);
+  }
+
+  let frame = 0;
+  const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fit); };
+  fit();
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  new MutationObserver(schedule).observe(inner, { childList: true, characterData: true, subtree: true });
 }
 
 /* Hero Ken-Burns Slider */
@@ -203,13 +239,17 @@ function initContactForm() {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const en = document.documentElement.lang === 'en' && document.documentElement.dir === 'ltr';
+    const label = en
+      ? { title: 'Service request', name: 'Name', phone: 'Mobile', service: 'Service', area: 'District', details: 'Details', done: 'Finish sending in WhatsApp' }
+      : { title: 'طلب خدمة', name: 'الاسم', phone: 'الجوال', service: 'الخدمة', area: 'الحي', details: 'التفاصيل', done: 'أكمل الإرسال من نافذة واتساب' };
     const message = [
-      'طلب خدمة',
-      `الاسم: ${val('clientName')}`,
-      `الجوال: ${val('clientPhone')}`,
-      `الخدمة: ${val('clientService')}`,
-      val('clientArea') && `الحي: ${val('clientArea')}`,
-      val('clientMsg') && `التفاصيل: ${val('clientMsg')}`
+      label.title,
+      `${label.name}: ${val('clientName')}`,
+      `${label.phone}: ${val('clientPhone')}`,
+      `${label.service}: ${val('clientService')}`,
+      val('clientArea') && `${label.area}: ${val('clientArea')}`,
+      val('clientMsg') && `${label.details}: ${val('clientMsg')}`
     ].filter(Boolean).join('\n');
 
     window.open('https://wa.me/966501069920?text=' + encodeURIComponent(message), '_blank', 'noopener');
@@ -218,7 +258,7 @@ function initContactForm() {
     if (!btn) return;
     const originalText = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<i class="fab fa-whatsapp"></i> أكمل الإرسال من نافذة واتساب';
+    btn.innerHTML = `<i class="fab fa-whatsapp"></i> ${label.done}`;
     setTimeout(() => {
       btn.innerHTML = originalText;
       btn.disabled = false;

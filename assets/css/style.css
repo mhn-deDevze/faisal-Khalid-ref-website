@@ -42,7 +42,7 @@ body {
   color: var(--color-text-dark);
   line-height: 1.6;
   direction: rtl;
-  text-align: right;
+  text-align: start;
   overflow-x: hidden;
 }
 
@@ -580,7 +580,7 @@ button, input, textarea, select {
 
 .hero-slide-contents {
   max-width: 65%;
-  text-align: right;
+  text-align: start;
   color: #FFFFFF;
 }
 
@@ -707,7 +707,7 @@ button, input, textarea, select {
 }
 
 .elementor-divider {
-  text-align: right;
+  text-align: start;
   padding: 4px 0 12px 0;
 }
 
@@ -774,7 +774,7 @@ button, input, textarea, select {
 
 .dark-card-content {
   padding: 16px 14px 20px 14px;
-  text-align: right;
+  text-align: start;
 }
 
 .dark-card-title {
@@ -999,7 +999,7 @@ button, input, textarea, select {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  text-align: right;
+  text-align: start;
 }
 
 .blog-post-title {
@@ -1133,7 +1133,7 @@ button, input, textarea, select {
   content: '';
   position: absolute;
   bottom: 0;
-  right: 0;
+  inset-inline-start: 0;
   width: 48px;
   height: 3px;
   background-color: #B18035;
@@ -2201,3 +2201,61 @@ button, input, textarea, select {
   color: #444;
   line-height: 1.8;
 }
+
+/* Language switch */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1.5px solid #B18035;
+  border-radius: 8px;
+  color: #151B23;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.lang-switch i { color: #B18035; }
+.lang-switch:hover, .lang-switch:focus-visible { background: #151B23; color: #FFFFFF; }
+.lang-switch .lang-short { display: none; }
+@media (max-width: 860px) {
+  .lang-switch { min-height: 42px; padding: 0 10px; border-radius: 21px; font-size: 14px; }
+  .lang-switch .lang-full { display: none; }
+  .lang-switch .lang-short { display: inline; }
+}
+@media (max-width: 380px) { .lang-switch i { display: none; } }
+
+/* Navbar falls back to the menu button when its labels do not fit
+   (for example when the browser translates the page) */
+.header-logo { flex: 0 0 auto; }
+.nav-compact .header-nav { display: none !important; }
+.nav-compact .mobile-nav-toggle { display: flex; }
+
+/* English (left-to-right) pages */
+[dir="ltr"] body { direction: ltr; }
+[dir="ltr"] .mobile-drawer-menu { right: auto; left: -340px; transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 5px 0 25px rgba(0,0,0,0.25); }
+[dir="ltr"] .mobile-drawer-menu.active { left: 0; }
+[dir="ltr"] .slider-arrow-btn.prev { right: auto; left: 20px; }
+[dir="ltr"] .slider-arrow-btn.next { left: auto; right: 20px; }
+[dir="ltr"] .floating-actions-container { left: auto !important; right: 20px !important; }
+[dir="ltr"] .nav-menu { gap: 14px; }
+[dir="ltr"] .name-logo { font-size: 20px; }
+[dir="ltr"] .footer-logo-box .name-logo { font-size: 27px; }
+@media (max-width: 860px) { [dir="ltr"] .header-logo .name-logo { font-size: 15px; } }
+@media (min-width: 861px) {
+  .header-inner { gap: 14px; }
+  .nav-menu, .elementor-nav-menu { gap: 6px !important; }
+  .elementor-item, .nav-item a { font-size: 15px; padding: 8px 7px; }
+  .header-actions { gap: 8px; }
+  .header-phone-btn, .elementor-element-6d8615e .elementor-button { padding: 10px 14px; font-size: 15px; }
+}
+@media (min-width: 861px) and (max-width: 1140px) {
+  .elementor-item, .nav-item a { font-size: 14px; padding: 8px 4px; }
+  .lang-switch .lang-full { display: none; }
+  .lang-switch .lang-short { display: inline; }
+}
+@media (min-width: 861px) { [dir="ltr"] .hero-content-wrap { justify-content: flex-start; padding-inline-start: 80px; } }
